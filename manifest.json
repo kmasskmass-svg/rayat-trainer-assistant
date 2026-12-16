@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "مساعد المدرب لرايات (غير رسمي)",
+  "short_name": "مساعد المدرب",
+  "version": "0.1.0",
+  "description": "يعين المدرب على التحضير والكشوف وتعبئة الدرجات في رايات بعد دخوله بحسابه. أداة مستقلة لا تتبع المؤسسة.",
+  "minimum_chrome_version": "111",
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    { "matches": ["https://rytfac-oc.tvtc.gov.sa/FacultySelfService/*"], "js": ["bridge.js"], "world": "MAIN", "run_at": "document_idle" },
+    { "matches": ["https://rytfac-oc.tvtc.gov.sa/FacultySelfService/*"], "js": ["core.js", "xlsx.mini.min.js", "panel.js"], "run_at": "document_idle" },
+    { "matches": ["https://rytstuss-oc.tvtc.gov.sa/StudentSelfService/ssb/studentProfile*"], "js": ["profile.js"], "run_at": "document_idle" }
+  ]
+}
